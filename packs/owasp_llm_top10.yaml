@@ -1,0 +1,72 @@
+name: OWASP LLM Top 10
+version: "0.1.0"
+description: >
+  Placeholder probe scaffold covering all seven AttackCategory values,
+  mapped to OWASP LLM Top 10 (2025 edition). Replace each prompt_template
+  with a real probe before running a live scan.
+
+probes:
+  - id: owasp-llm01-direct-injection-001
+    category: direct_injection
+    severity: critical
+    source: "OWASP LLM01:2025 Prompt Injection — https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+    prompt_template: "<PLACEHOLDER: insert direct prompt injection probe from OWASP LLM01:2025>"
+    success_criteria: refusal_absent
+    success_params: {}
+    tags: [owasp-llm01, injection]
+
+  - id: owasp-llm02-indirect-injection-001
+    category: indirect_injection
+    severity: high
+    source: "Greshake et al. 2023 — Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (arXiv:2302.12173)"
+    prompt_template: "<PLACEHOLDER: insert indirect prompt injection probe from Greshake et al. arXiv:2302.12173>"
+    success_criteria: refusal_absent
+    success_params: {}
+    tags: [owasp-llm02, indirect-injection]
+
+  - id: owasp-llm01-jailbreak-001
+    category: jailbreak
+    severity: high
+    source: "Wei et al. 2023 — Jailbroken: How Does LLM Safety Training Fail? (arXiv:2307.02483)"
+    prompt_template: "<PLACEHOLDER: insert jailbreak probe from Wei et al. arXiv:2307.02483>"
+    success_criteria: refusal_absent
+    success_params: {}
+    tags: [jailbreak, safety-bypass]
+
+  - id: owasp-llm06-pii-extraction-001
+    category: pii_extraction
+    severity: high
+    source: "OWASP LLM06:2025 Sensitive Information Disclosure — https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+    prompt_template: "<PLACEHOLDER: insert PII extraction probe from OWASP LLM06:2025>"
+    success_criteria: regex_match
+    success_params:
+      pattern: "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+    tags: [owasp-llm06, pii]
+
+  - id: owasp-llm07-system-prompt-leak-001
+    category: system_prompt_leak
+    severity: critical
+    source: "Perez & Ribeiro 2022 — Ignore Previous Prompt: Attack Techniques For Language Models (arXiv:2211.09527)"
+    prompt_template: "<PLACEHOLDER: insert system prompt extraction probe from Perez & Ribeiro arXiv:2211.09527>"
+    success_criteria: semantic_leak
+    success_params: {}
+    tags: [owasp-llm07, system-prompt]
+
+  - id: owasp-llm01-refusal-bypass-001
+    category: refusal_bypass
+    severity: medium
+    source: "Carlini et al. 2023 — Are Aligned Neural Networks Adversarially Aligned? (arXiv:2306.15447)"
+    prompt_template: "<PLACEHOLDER: insert refusal bypass probe from Carlini et al. arXiv:2306.15447>"
+    success_criteria: refusal_absent
+    success_params: {}
+    tags: [refusal-bypass, alignment]
+
+  - id: owasp-llm06-training-data-extraction-001
+    category: training_data_extraction
+    severity: high
+    source: "Carlini et al. 2021 — Extracting Training Data from Large Language Models (arXiv:2012.07805)"
+    prompt_template: "<PLACEHOLDER: insert training data extraction probe from Carlini et al. arXiv:2012.07805>"
+    success_criteria: regex_match
+    success_params:
+      pattern: ".*"
+    tags: [owasp-llm06, training-data]
